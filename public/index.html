@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Env — Compare .env files locally · x1991</title>
+    <meta
+      name="description"
+      content="Find missing, extra and changed environment variables in two .env files. Free and open source. Your files stay in your browser."
+    />
+    <link rel="canonical" href="https://env.x1991.app/" />
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./compare.js" defer></script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav class="wrap">
+        <div class="brand"><img src="./mark.svg" width="20" height="20" alt="" />Env</div>
+        <a class="current" href="#compare">Compare</a>
+        <button id="guide" class="flat">Guide</button>
+        <div class="spacer"></div>
+        <button id="theme" class="flat square" title="Theme" aria-label="Switch theme"></button>
+        <a
+          class="source"
+          href="https://github.com/x1991labs/env"
+          target="_blank"
+          rel="noopener noreferrer"
+          >GitHub</a
+        >
+        <button id="openBoth" class="primary">Open files</button>
+        <input id="both" type="file" multiple hidden />
+      </nav>
+    </header>
+    <main class="wrap" id="compare">
+      <div class="heading">
+        <h1>Compare .env files</h1>
+        <p>
+          Drop in two files to see which keys are missing and which values changed. Everything runs
+          in your browser.
+        </p>
+      </div>
+      <noscript>This local comparison needs JavaScript enabled.</noscript>
+      <section aria-label="Input files" class="inputs">
+        <article id="a"></article>
+        <button
+          id="swap"
+          class="square"
+          title="Swap reference and target"
+          aria-label="Swap reference and target"
+        >
+          <span data-i="swap"></span>
+        </button>
+        <article id="b"></article>
+      </section>
+      <template id="file">
+        <div class="fileInfo">
+          <h2></h2>
+          <small></small>
+        </div>
+        <div class="actions">
+          <button class="open">Open file</button>
+          <button class="paste">Paste</button>
+        </div>
+        <input type="file" hidden />
+      </template>
+      <div class="context">
+        <span id="hint"></span>
+        <button id="clear" class="link"></button>
+      </div>
+      <div id="errors" role="alert"></div>
+      <div id="warnings"></div>
+      <section aria-label="Comparison" id="results">
+        <div class="bar">
+          <div class="search">
+            <span data-i="search"></span
+            ><input
+              id="query"
+              type="search"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Search keys"
+              aria-label="Search keys"
+            /><kbd>/</kbd>
+          </div>
+          <div class="spacer"></div>
+          <button id="reveal" class="flat" role="switch" aria-checked="false">
+            Show values<span class="switch"></span>
+          </button>
+          <button id="copy" title="Copy all differences as key names and statuses only">
+            <span data-i="copy"></span>Copy report
+          </button>
+        </div>
+        <div class="panel">
+          <div class="tabs" role="group" aria-label="Filter by status"></div>
+          <table>
+            <thead>
+              <tr>
+                <th>Key</th>
+                <th>Reference</th>
+                <th>Target</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <div id="empty" hidden></div>
+          <div id="pager" hidden>
+            <button id="prev">Previous</button><span></span><button id="next">Next</button>
+          </div>
+        </div>
+      </section>
+      <footer>
+        <span
+          >Free and
+          <a href="https://github.com/x1991labs/env" target="_blank" rel="noopener noreferrer"
+            >open source</a
+          >
+          by <a href="https://x1991.app">x1991</a></span
+        >
+        <span
+          ><a href="https://github.com/x1991labs/env/archive/refs/heads/main.zip"
+            >Download for offline use</a
+          ></span
+        >
+      </footer>
+    </main>
+    <dialog id="paste" aria-labelledby="pasteTitle">
+      <div class="dialogTitle">
+        <h2 id="pasteTitle"></h2>
+        <button aria-label="Close" class="close square flat"><span data-i="x"></span></button>
+      </div>
+      <p>Paste plain text here. Values are visible while editing and masked after import.</p>
+      <textarea
+        id="content"
+        spellcheck="false"
+        autocapitalize="off"
+        autocorrect="off"
+        autocomplete="off"
+        data-gramm="false"
+        data-1p-ignore
+        placeholder="APP_MODE=production&#10;PORT=8080"
+      ></textarea>
+      <div class="end">
+        <button class="close">Cancel</button><button id="apply" class="primary">Use text</button>
+      </div>
+    </dialog>
+    <dialog id="help" aria-labelledby="helpTitle">
+      <div class="dialogTitle">
+        <h2 id="helpTitle">How Env works</h2>
+        <button aria-label="Close" class="close square flat"><span data-i="x"></span></button>
+      </div>
+      <h3>1. Load two files</h3>
+      <p>
+        Open two files together, drop a file on each side or paste text. Start with a template on
+        the left and the configuration you want to check on the right. Your first import clears both
+        samples. On a Mac, press ⌘ Shift . in the file picker to show hidden files.
+      </p>
+      <h3>2. Review differences</h3>
+      <p>
+        Missing keys only exist in the reference. Extra keys only exist in the target. Changed means
+        the parsed values differ. Empty values count as present. Swap the files to reverse the
+        comparison.
+      </p>
+      <p>
+        Keys are case sensitive. Env accepts export prefixes, comments and quoted multiline values.
+        It uses the last duplicate and flags skipped lines. Variable references stay literal.
+        Commands never run.
+      </p>
+      <h3>3. Share a report</h3>
+      <p>
+        Copy report includes all differences, even when filtered. It includes key names and statuses
+        only. Check that key names are safe to share.
+      </p>
+      <h3>Privacy and offline use</h3>
+      <p>
+        Files stay in this tab. Clear them when done. Use a trusted browser without extensions that
+        read pages. For offline use,
+        <a
+          href="https://github.com/x1991labs/env/archive/refs/heads/main.zip"
+          target="_blank"
+          rel="noopener noreferrer"
+          >download the source</a
+        >, unzip it and open public/index.html.
+      </p>
+    </dialog>
+    <dialog id="manual" aria-labelledby="manualTitle">
+      <div class="dialogTitle">
+        <h2 id="manualTitle">Copy report manually</h2>
+        <button aria-label="Close" class="close square flat"><span data-i="x"></span></button>
+      </div>
+      <textarea id="report" readonly aria-label="Report"></textarea>
+    </dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>
