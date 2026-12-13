@@ -772,3 +772,10 @@ textarea {
     font-size: 11px;
   }
 }
+
+.brand { white-space: nowrap; }
+footer { flex-wrap: wrap; gap: 8px 18px; }
+@media (max-width: 400px) {
+  .brand { font-size: 15px; gap: 6px; }
+}
+@media (max-width: 440px) { nav .source { display: none; } nav #guide { padding: 0 4px; } nav .brand { margin-right: 0; } }

@@ -9,7 +9,7 @@ const file = (name, text) => ({ name, mimeType: 'text/plain', buffer: Buffer.fro
   const browser = await chromium.launch({
     executablePath: process.env.CHROME_BIN || undefined,
     args: process.env.RESOLVE_IP
-      ? ['--host-resolver-rules=MAP env.x1991.app ' + process.env.RESOLVE_IP]
+      ? ['--host-resolver-rules=MAP config.x1991.app ' + process.env.RESOLVE_IP]
       : [],
   });
   try {

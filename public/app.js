@@ -238,8 +238,7 @@
         details.append(
           node('summary', labels[i] + ' · ' + file.issues.length + ' parser warning(s)'),
         );
-        file.issues.slice(0, 50).forEach((issue) => details.append(node('p', issue)));
-        if (file.issues.length > 50) details.append(node('p', 'Showing the first 50 warnings.'));
+        file.issues.forEach((issue) => details.append(node('p', issue)));
         $('#warnings').append(details);
       }
     });

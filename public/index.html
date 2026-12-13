@@ -8,12 +8,12 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'"
     />
-    <title>Env — Compare .env files locally · x1991</title>
+    <title>x1991 Config — Compare .env files locally</title>
     <meta
       name="description"
       content="Find missing, extra and changed environment variables in two .env files. Free and open source. Your files stay in your browser."
     />
-    <link rel="canonical" href="https://env.x1991.app/" />
+    <link rel="canonical" href="https://config.x1991.app/" />
     <link rel="icon" href="./mark.svg" />
     <link rel="stylesheet" href="./style.css" />
     <script src="./compare.js" defer></script>
@@ -22,14 +22,14 @@
   <body>
     <header>
       <nav class="wrap">
-        <div class="brand"><img src="./mark.svg" width="20" height="20" alt="" />Env</div>
+        <div class="brand"><img src="./mark.svg" width="20" height="20" alt="" />x1991 Config</div>
         <a class="current" href="#compare">Compare</a>
         <button id="guide" class="flat">Guide</button>
         <div class="spacer"></div>
         <button id="theme" class="flat square" title="Theme" aria-label="Switch theme"></button>
         <a
           class="source"
-          href="https://github.com/x1991labs/env"
+          href="https://github.com/x1991labs/config"
           target="_blank"
           rel="noopener noreferrer"
           >GitHub</a
@@ -119,16 +119,17 @@
       <footer>
         <span
           >Free and
-          <a href="https://github.com/x1991labs/env" target="_blank" rel="noopener noreferrer"
+          <a href="https://github.com/x1991labs/config" target="_blank" rel="noopener noreferrer"
             >open source</a
           >
           by <a href="https://x1991.app">x1991</a></span
         >
         <span
-          ><a href="https://github.com/x1991labs/env/archive/refs/heads/main.zip"
+          ><a href="https://github.com/x1991labs/config/archive/refs/heads/main.zip"
             >Download for offline use</a
           ></span
         >
+      <a href="https://buy.stripe.com/dRm7sN3IK3NOfJUgTPgIo01" target="_blank" rel="noopener noreferrer">Support x1991 ↗</a>
       </footer>
     </main>
     <dialog id="paste" aria-labelledby="pasteTitle">
@@ -153,7 +154,7 @@
     </dialog>
     <dialog id="help" aria-labelledby="helpTitle">
       <div class="dialogTitle">
-        <h2 id="helpTitle">How Env works</h2>
+        <h2 id="helpTitle">How x1991 Config works</h2>
         <button aria-label="Close" class="close square flat"><span data-i="x"></span></button>
       </div>
       <h3>1. Load two files</h3>
@@ -169,7 +170,7 @@
         comparison.
       </p>
       <p>
-        Keys are case sensitive. Env accepts export prefixes, comments and quoted multiline values.
+        Keys are case sensitive. x1991 Config accepts export prefixes, comments and quoted multiline values.
         It uses the last duplicate and flags skipped lines. Variable references stay literal.
         Commands never run.
       </p>
@@ -183,7 +184,7 @@
         Files stay in this tab. Clear them when done. Use a trusted browser without extensions that
         read pages. For offline use,
         <a
-          href="https://github.com/x1991labs/env/archive/refs/heads/main.zip"
+          href="https://github.com/x1991labs/config/archive/refs/heads/main.zip"
           target="_blank"
           rel="noopener noreferrer"
           >download the source</a

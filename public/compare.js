@@ -82,7 +82,7 @@ const EnvDiff = (() => {
   function report(rows, warnings = 0) {
     const differences = rows.filter((row) => row.status !== 'Match');
     return [
-      'Env comparison (reference → target)',
+      'x1991 Config comparison (reference → target)',
       differences.length + ' differences across ' + rows.length + ' keys',
       ...(warnings
         ? [warnings + ' parser warnings. Check the files before relying on this report.']

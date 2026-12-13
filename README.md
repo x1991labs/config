@@ -1,8 +1,8 @@
-# Env
+# x1991 Config
 
-[Compare .env files](https://env.x1991.app) in your browser. Free, with no account, upload step, or paid features.
+[Compare .env files](https://config.x1991.app) in your browser. Free, with no account, upload step, or paid features.
 
-Open a template and a target file. Env shows missing, changed, extra and matching keys. It masks your values until you switch on **Show values**. Pasted text is visible while editing. **Copy report** includes the names and statuses of all differing keys, even when filtered. Review the names before you share them.
+Open a template and a target file. x1991 Config shows missing, changed, extra and matching keys. It masks your values until you switch on **Show values**. Pasted text is visible while editing. **Copy report** includes the names and statuses of all differing keys, even when filtered. Review the names before you share them.
 
 ## Run offline
 
@@ -19,9 +19,9 @@ Your browser, extensions and clipboard can access data you make available to the
 
 ## Parsing rules
 
-Use UTF-8 text with one `KEY=value` assignment per line. Keys are case sensitive. Letters and underscores can start keys. Digits, dots and hyphens are also allowed after the first character. Empty values count as present. Env accepts an optional `export` prefix, comments and quoted multiline strings. Quote values containing a literal #. Double quotes support escaped double quotes, backslashes, newlines and carriage returns. Commands and variable references stay literal.
+Use UTF-8 text with one `KEY=value` assignment per line. Keys are case sensitive. Letters and underscores can start keys. Digits, dots and hyphens are also allowed after the first character. Empty values count as present. x1991 Config accepts an optional `export` prefix, comments and quoted multiline strings. Quote values containing a literal #. Double quotes support escaped double quotes, backslashes, newlines and carriage returns. Commands and variable references stay literal.
 
-The last duplicate wins. Env flags malformed assignments and skips them. An unmatched opening quote consumes the remaining lines, so resolve warnings before trusting a diff. The comparison uses parsed strings. It does not infer a runtime's expansion rules or validate secret values.
+The last duplicate wins. x1991 Config flags malformed assignments and skips them. An unmatched opening quote consumes the remaining lines, so resolve warnings before trusting a diff. The comparison uses parsed strings. It does not infer a runtime's expansion rules or validate secret values.
 
 ## Tests
 
@@ -33,7 +33,7 @@ For the optional browser checks, install Playwright locally and run the test wit
 npm install --no-save --package-lock=false playwright
 npx playwright install chromium
 node tests/browser.cjs
-node tests/browser.cjs https://env.x1991.app/
+node tests/browser.cjs https://config.x1991.app/
 ```
 
 The test uses synthetic strings. It checks the comparison flow, masking, report, mobile widths and network requests after startup.
@@ -41,3 +41,7 @@ The test uses synthetic strings. It checks the comparison flow, masking, report,
 ## Hosting and license
 
 Serve the exact contents of `public/` as static files. Configure your host to apply the policy in `public/_headers`. The app code is [MIT licensed](LICENSE). Familjen Grotesk and Geist Mono are bundled under their respective SIL Open Font Licenses in [public](public/).
+
+## Support
+
+All features are free. [Leave an optional one-time tip](https://buy.stripe.com/dRm7sN3IK3NOfJUgTPgIo01) to support x1991.
